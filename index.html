@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Page Title</title>
+</head>
+<body>
+<div class="menu">
+    <a href="#" class="btn">
+        <i class="material-icons-md-36">menu</i>
+    </a>
+    
+    <a href="#" class="btn social-icon">
+        <i class="material-icons-md-36">music_note</i>
+    </a>
+    <a href="#" class="btn social-icon">
+        <i class="material-icons-md-36">chat_bubble</i>
+    </a>
+    <a href="#" class="btn social-icon">
+        <i class="material-icons-md-36">settings</i>
+    </a>
+    <a href="#" class="btn social-icon">
+        <i class="material-icons-md-36">phone</i>
+    </a>
+    <a href="#" class="btn social-icon">
+        <i class="material-icons-md-36">videocam</i>
+    </a>
+</div>
+<div class="container">
+    <header>
+        <div class="logo">TESLA</div>
+        <nav>
+            <ul>
+                </ul>
+        </nav>
+    </header>
+
+    <div class="hero-section">
+        <div class="content">
+            <h1 id="model-name">Tesla Roadster</h1>
+            <p>Reserve Now</p>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="value" data-stat="range">500</span>
+                    <span class="label">mile range (est)</span>
+                </div>
+                </div>
+        </div>
+
+        <div class="car-image">
+            <img id="car-img" src="roadster.png" alt="Tesla Roadster">
+        </div>
+    </div>
+
+    <div class="side-nav">
+        <a href="#" class="model-link" data-model="roadster">Roadster</a>
+        <a href="#" class="model-link" data-model="modelS">Model S</a>
+        <a href="#" class="model-link" data-model="modelX">Model X</a>
+        </div>
+</div>
+
+<style>.menu {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin-left: -25px; /* Half of the button width (50px / 2) */
+    margin-top: -25px; /* Half of the button height (50px / 2) */
+}
+
+/* Base Button Styling */
+.btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50px;
+    position: absolute;
+    overflow: hidden;
+    cursor: pointer;
+    text-decoration: none;
+    
+    /* Center the icon */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* Transition properties */
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Default button colors/background */
+.btn {
+    background: #ECEFF1;
+    font-size: 15px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+}
+
+/* Icon (i element) styles */
+.btn > i {
+    opacity: 0;
+    z-index: -2;
+    transition: all 0.6s cubic-bezier(0.87, -0.41, 0.19, 1.44);
+}
+
+/* Positioning for the main (toggle) button */
+.btn:nth-child(1) {
+    top: 0px; 
+    left: 0px; 
+    transition-delay: 0.6s;
+}
+
+/* HOVER EFFECT (Menu Open) */
+.menu:hover > .btn:nth-child(1) {
+    transform: rotate(45deg);
+    transition-delay: 0s;
+}
+
+/* Menu Items Positioning and Animation */
+.menu:hover .btn:nth-child(1) > i {
+    opacity: 1;
+    transition-delay: 0.25s;
+}
+
+/* Animate and Position the Secondary Buttons */
+.menu:hover .btn:nth-child(2) {
+    transform: rotate(0) translate(-75px);
+    transition-delay: 0s;
+}
+/* ... The video would have 6 similar hover rules for nth-child(2) through nth-child(7), 
+    each with a different `translate` value and `transition-delay` to create the circle. */
+.menu:hover .btn:nth-child(2) i { 
+    opacity: 1; 
+    transition-delay: 0.1s; 
+}
+.container {
+    max-width: 780px;
+    padding: 10px;
+    margin: 0 auto; /* Center the container */
+}
+
+@media only screen and (min-width: 768px) {
+    .container {
+        padding: 0 20px;
+    }
+}
+
+@media only screen and (min-width: 992px) and (max-width: 1199px) {
+    .container {
+        max-width: 1000px;
+    }
+}
+
+@media only screen and (min-width: 1200px) and (max-width: 1299px) {
+    .container {
+        max-width: 1200px;
+    }
+}
+
+@media only screen and (min-width: 1300px) {
+    .container {
+        max-width: 1550px;
+    }
+}
+ </style>
+<script>
+const models = {
+    roadster: { 
+        name: "Tesla Roadster", 
+        img: "roadster.png", 
+        range: "500", 
+        // ... other stats
+    },
+    modelS: { 
+        name: "Tesla Model S", 
+        img: "modelS.png", 
+        range: "405", 
+        // ... other stats
+    },
+    // ... other models
+};
+
+const carImg = document.getElementById('car-img');
+const modelName = document.getElementById('model-name');
+const modelLinks = document.querySelectorAll('.model-link');
+
+modelLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const modelKey = e.currentTarget.dataset.model;
+        const data = models[modelKey];
+
+        // 1. Animate out the old content (e.g., fade out model name)
+        // 2. Update content after animation
+        modelName.textContent = data.name;
+        carImg.src = data.img;
+        // 3. Update stats dynamically
+        // 4. Animate in the new content (e.g., fade in model name)
+        
+        // The complex animations from the video would require a library like **GSAP (GreenSock Animation Platform)** for smooth, high-performance transitions as suggested in the search results.
+    });
+});
+
+</script>
+</body>
+</html>
+
+
